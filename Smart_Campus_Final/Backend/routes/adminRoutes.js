@@ -3,9 +3,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const Admin = require("../models/Admin");
 const authMiddleware = require("../middleware/authMiddleware");
-
 const router = express.Router();
-
 // Admin Login
 const attempts = new Map();
 function rateLimit(req,res,next) {
