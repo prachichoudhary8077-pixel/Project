@@ -1,6 +1,5 @@
 const jwt = require("jsonwebtoken");
 const Admin = require("../models/Admin");
-
 const authMiddleware = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
@@ -10,7 +9,6 @@ const authMiddleware = async (req, res, next) => {
                 message: "Access denied. Please login."
             });
         }
-
         const token = authHeader.split(" ")[1];
 
         const decoded = jwt.verify(
